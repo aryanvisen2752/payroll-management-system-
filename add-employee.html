@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #eef2f7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        input {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4e73df;
+        }
+
+        .full {
+            grid-column: span 2;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px;
+            background: linear-gradient(135deg, #4e73df, #2e59d9);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #4e73df;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .header-bar {
+            background: #4e73df;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header-bar">
+    Employee Payroll System
+</div>
+
+<div class="container">
+
+    <h2>➕ Add New Employee</h2>
+
+    <div class="form-grid">
+
+        <input id="name" placeholder="Employee Name">
+
+        <input id="dept" placeholder="Department">
+
+        <input id="desg" placeholder="Designation">
+
+        <input id="basic" placeholder="Basic Pay">
+
+        <input id="hra" placeholder="HRA">
+
+        <input id="allow" placeholder="Allowance">
+
+    </div>
+
+    <button class="btn full" onclick="addEmployee()">Add Employee</button>
+
+    <br>
+
+    <a href="dashboard.html" class="back">⬅ Back to Dashboard</a>
+
+</div>
+
+<script>
+function addEmployee() {
+
+    fetch("http://localhost:3000/add-employee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            name: document.getElementById("name").value,
+            department: document.getElementById("dept").value,
+            designation: document.getElementById("desg").value,
+            basic: document.getElementById("basic").value,
+            hra: document.getElementById("hra").value,
+            allowance: document.getElementById("allow").value
+        })
+    })
+    .then(res => res.text())
+    .then(msg => {
+        alert(msg);
+
+        // clear form
+        document.querySelectorAll("input").forEach(i => i.value = "");
+    });
+}
+</script>
+
+</body>
+</html>
